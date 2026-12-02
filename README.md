@@ -4,24 +4,23 @@
   <em>Final Project – Pattern Recognition</em>
 </p>
 
-<table align="center">
-  <tr><td><b>Student</b></td><td>Mackery</td></tr>
-  <tr><td><b>Student ID</b></td><td>1123741</td></tr>
-  <tr><td><b>GitHub</b></td><td>Mackery_1123741</td></tr>
-  <tr><td><b>Model</b></td><td>PatchCore</td></tr>
-</table>
+<p align="center">
+  **Student:** Mackery | **Student ID:** 1123741  
+  **Model:** PatchCore
+</p>
+
+---
 
 ## 1. Project Overview
 
-This project implements an industrial visual anomaly detection system using **PatchCore** and the **MVTec AD Bottle dataset**.
+This project develops an industrial visual anomaly detection system using **PatchCore** and the **MVTec AD Bottle dataset**.
 
-The system identifies abnormal bottle images, including broken bottles and contamination, and generates anomaly maps to locate defective regions.
+The system identifies abnormal bottle images, including broken bottles and contamination, and generates anomaly maps to highlight defective regions.
 
-A web application developed with **Streamlit** allows users to upload images and visualize inspection results.
+A **Streamlit web application** provides an interactive interface for image inspection, result visualization, inspection history, and model evaluation.
 
 ### Objectives
 
-- Understand and implement the PatchCore anomaly detection method.
 - Detect defective bottle images.
 - Visualize anomaly maps and defect regions.
 - Evaluate image-level and pixel-level performance.
@@ -38,7 +37,6 @@ A web application developed with **Streamlit** allows users to upload images and
 | Streamlit | Web application |
 | NumPy, Pandas | Data processing |
 | Matplotlib | Visualization |
-| OpenCV | Image processing |
 
 ---
 
@@ -52,7 +50,7 @@ This project uses the **Bottle category** of the MVTec Anomaly Detection (MVTec 
 
 ### Testing Data Distribution
 
-| Category | Number of Images |
+| Category | Images |
 |---|---:|
 | Good | 20 |
 | Broken Large | 20 |
@@ -65,27 +63,27 @@ This project uses the **Bottle category** of the MVTec Anomaly Detection (MVTec 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="good.png" width="130" alt="Normal bottle"/>
-      <br/><b>Good</b>
+      <img src="good.png" width="120" alt="Normal bottle"/>
+      <br/>**Good**
     </td>
     <td align="center">
-      <img src="contamination_1.png" width="130" alt="Contamination"/>
-      <br/><b>Contamination</b>
+      <img src="contamination_1.png" width="120" alt="Contamination"/>
+      <br/>**Contamination**
     </td>
     <td align="center">
-      <img src="broken_small.png" width="130" alt="Broken small"/>
-      <br/><b>Broken Small</b>
+      <img src="broken_small.png" width="120" alt="Broken small"/>
+      <br/>**Broken Small**
     </td>
     <td align="center">
-      <img src="broken_large_1.png" width="130" alt="Broken large"/>
-      <br/><b>Broken Large</b>
+      <img src="broken_large_1.png" width="120" alt="Broken large"/>
+      <br/>**Broken Large**
     </td>
   </tr>
 </table>
 
 **Dataset source:** [MVTec AD Official Website](https://www.mvtec.com/company/research/datasets/mvtec-ad)
 
-The dataset is not included in this repository. Please download it separately and follow its terms of use.
+The dataset is not included in this repository. Download it separately and follow its terms of use.
 
 ---
 
@@ -96,10 +94,10 @@ PatchCore is a memory-bank-based anomaly detection method. It learns normal visu
 ### Detection Workflow
 
 1. **Feature Extraction:** A pretrained Wide ResNet-50-2 extracts features from Layer 2 and Layer 3.
-2. **Memory Bank Construction:** Normal image features are stored, with coreset sampling used to reduce the memory bank.
-3. **Feature Comparison:** Test image features are compared with normal features using nearest-neighbor search.
+2. **Memory Bank Construction:** Normal image features are stored using coreset sampling.
+3. **Feature Comparison:** Test features are compared with normal features using nearest-neighbor search.
 4. **Anomaly Detection:** Larger feature distances indicate potentially abnormal patterns.
-5. **Anomaly Localization:** Anomaly scores generate maps that highlight potential defective regions.
+5. **Anomaly Localization:** Anomaly maps highlight potentially defective regions.
 
 ### Model Configuration
 
@@ -121,40 +119,41 @@ PatchCore is implemented through the Anomalib framework. The configuration above
 ## 4. Project Structure
 
 ```text
-PatchCore_Project/
+Mackery_1123741/
 │
 ├── app.py
 ├── train.py
 ├── detailed_evaluation.py
-├── pixel_evaluation.py
 ├── evaluate_dataset.py
 ├── inspect_dataset.py
-│
 ├── training_size_experiment.py
 ├── threshold_analysis.py
 ├── compare_threshold_masks.py
 ├── smoothing_analysis.py
 │
-├── datasets/
-├── results/
-├── evaluation_results/
-├── detailed_evaluation/
-├── training_size_experiments/
-├── screenshots/
+├── website_screenshots/
+│
+├── good.png
+├── contamination_1.png
+├── broken_small.png
+├── broken_large_1.png
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-**Main files:**
+### Main Files
 
-- `app.py` – Streamlit application for image inspection and result visualization.
+- `app.py` – Streamlit application for image inspection and visualization.
 - `train.py` – Configures and runs PatchCore using Anomalib.
-- `detailed_evaluation.py` – Image-level classification evaluation.
-- `pixel_evaluation.py` – Pixel-level anomaly localization evaluation.
+- `detailed_evaluation.py` – Evaluates image-level classification performance.
+- `evaluate_dataset.py` – Runs the Anomalib evaluation pipeline.
+- `inspect_dataset.py` – Checks dataset organization.
 - `training_size_experiment.py` – Compares different training dataset sizes.
-- `threshold_analysis.py` and `smoothing_analysis.py` – Investigate threshold and smoothing effects.
+- `threshold_analysis.py` – Investigates anomaly threshold selection.
+- `compare_threshold_masks.py` – Compares predicted defect masks.
+- `smoothing_analysis.py` – Evaluates the effect of smoothing.
 
 ---
 
@@ -163,25 +162,23 @@ PatchCore_Project/
 ### Requirements
 
 - Python 3.12
-- CPU-compatible PyTorch installation
+- CPU-compatible PyTorch
 - Dependencies listed in `requirements.txt`
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/Mackeryyy/Mackery_1123741.git
+cd Mackery_1123741
 ```
 
-Replace the URL with your actual GitHub repository address.
-
-### 2. Create and Activate a Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv anomaly_env
 ```
 
-On Windows PowerShell:
+Activate it using Windows PowerShell:
 
 ```powershell
 .\anomaly_env\Scripts\Activate.ps1
@@ -197,7 +194,7 @@ Install a compatible CPU version of PyTorch if it is not installed automatically
 
 ### 4. Prepare the Dataset
 
-Download MVTec AD and place the Bottle category in the following structure:
+Download MVTec AD and place the Bottle category in this structure:
 
 ```text
 datasets/
@@ -216,17 +213,16 @@ python train.py
 
 The trained model checkpoint and related outputs are saved in the `results/` directory.
 
-### 6. Run Evaluation (Optional)
+### 6. Run Evaluation
 
 ```bash
 python detailed_evaluation.py
-python pixel_evaluation.py
 python training_size_experiment.py
 python threshold_analysis.py
 python smoothing_analysis.py
 ```
 
-These scripts reproduce the project's evaluation and experimental analyses. Some application pages depend on their generated outputs.
+Some application evaluation pages depend on the generated experiment outputs.
 
 ### 7. Launch the Web Application
 
@@ -234,73 +230,52 @@ These scripts reproduce the project's evaluation and experimental analyses. Some
 python -m streamlit run app.py
 ```
 
-Open the application in your browser:
+Open the application:
 
-`http://localhost:8501`
+**http://localhost:8501**
 
 Press `Ctrl + C` in the terminal to stop the application.
 
 ---
 
-## 6. Experimental Results and Application Demonstration
+## 6. Experimental Results and Web Application
 
-The PatchCore model was evaluated using the MVTec AD Bottle dataset. The Streamlit application provides an interactive interface for image inspection, anomaly visualization, inspection history, and model evaluation.
+The Streamlit application provides several functions for industrial bottle inspection.
 
 ### 6.1 Image Inspection
 
-Users can upload multiple bottle images and view the original images, anomaly maps, heatmaps, predicted defect masks, and final detection results.
+Users can upload multiple bottle images and view anomaly maps, heatmaps, predicted defect masks, and final detection results.
 
 <p align="center">
-  <img src="screenshots/image_inspection.png" width="90%" alt="Image inspection interface"/>
+  <img src="website_screenshots/image_inspection.png" width="90%" alt="Image inspection interface"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/inspection_results.png" width="90%" alt="Inspection results summary"/>
+  <img src="website_screenshots/inspection_results.png" width="90%" alt="Inspection results"/>
 </p>
 
-### 6.2 Individual Inspection Examples
+### 6.2 Anomaly Detection Examples
 
-The following examples demonstrate the detection results for defective and normal bottle images.
+The following examples show how the system identifies defective and normal bottles.
 
-<details>
-<summary><b>View four inspection examples and generated PDF reports</b></summary>
+<p align="center">
+  <img src="website_screenshots/test_1.png" width="90%" alt="Defective bottle inspection example"/>
+</p>
 
-**Test 1**
-
-<img src="screenshots/test_1.png" width="100%" alt="Test 1 inspection"/>
-<img src="screenshots/test_1_report.png" width="100%" alt="Test 1 PDF report"/>
-
-**Test 2**
-
-<img src="screenshots/test_2.png" width="100%" alt="Test 2 inspection"/>
-<img src="screenshots/test_2_report.png" width="100%" alt="Test 2 PDF report"/>
-
-**Test 3**
-
-<img src="screenshots/test_3.png" width="100%" alt="Test 3 inspection"/>
-<img src="screenshots/test_3_report.png" width="100%" alt="Test 3 PDF report"/>
-
-**Test 4**
-
-<img src="screenshots/test_4.png" width="100%" alt="Test 4 inspection"/>
-<img src="screenshots/test_4_report.png" width="100%" alt="Test 4 PDF report"/>
-
-</details>
+<p align="center">
+  <img src="website_screenshots/test_4.png" width="90%" alt="Normal bottle inspection example"/>
+</p>
 
 ### 6.3 Inspection History and Dashboard
 
-The application records previous inspections and displays inspection statistics, product classifications, and recent activity.
+The application records previous inspections and displays inspection statistics and recent activity.
 
 <p align="center">
-  <img src="screenshots/inspection_history.png" width="90%" alt="Inspection history"/>
+  <img src="website_screenshots/inspection_history.png" width="90%" alt="Inspection history"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/inspection_distribution.png" width="90%" alt="Inspection distribution"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/recen_inspection_activity.png" width="90%" alt="Recent inspection activity"/>
+  <img src="website_screenshots/production_overview.png" width="90%" alt="Production overview dashboard"/>
 </p>
 
 ### 6.4 Model Evaluation
@@ -309,19 +284,19 @@ The custom evaluation correctly classified all 83 test images.
 
 | Metric | Result |
 |---|---:|
-| Accuracy | 100% |
-| Precision | 100% |
-| Recall | 100% |
-| F1-Score | 100% |
+| Image Accuracy | 100% |
+| Image Precision | 100% |
+| Image Recall | 100% |
+| Image F1-Score | 100% |
 | Pixel AUROC | 0.9855 |
 | Pixel F1-Score | 0.7259 |
 
 <p align="center">
-  <img src="screenshots/Confusion Matrix.png" width="75%" alt="Confusion matrix"/>
+  <img src="website_screenshots/confusion_matrix.png" width="75%" alt="Confusion matrix"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/pixel_level_evaluation.png" width="90%" alt="Pixel-level evaluation"/>
+  <img src="website_screenshots/pixel_level_evaluation.png" width="90%" alt="Pixel-level evaluation"/>
 </p>
 
 ### 6.5 Training Data Size Experiment
@@ -336,41 +311,33 @@ Four independent models were evaluated using different amounts of normal trainin
 | 100% | 209 | 1.0000 | 0.985450 |
 
 <p align="center">
-  <img src="screenshots/image_level_detection_performance.png" width="90%" alt="Image-level performance"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/numerical results.png" width="90%" alt="Training-size numerical results"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/pixel_level_localization_performance.png" width="90%" alt="Pixel-level localization performance"/>
+  <img src="website_screenshots/pixel_level_localization_performance.png" width="90%" alt="Pixel-level localization performance"/>
 </p>
 
 The results show similar performance across all four training sizes. The 50% experiment achieved a slightly higher pixel AUROC, but the difference was very small.
 
-*Note: Custom evaluation and Anomalib evaluation metrics are obtained using different evaluation pipelines.*
+*Note: These results are from the custom evaluation pipeline and should not be confused with the separate Anomalib evaluation metrics.*
 
 ---
 
 ## 7. Conclusion and Limitations
 
-The project demonstrated that PatchCore can effectively identify abnormal bottle images in the selected MVTec AD test set.
+This project demonstrates how PatchCore can be used for industrial visual anomaly detection on the MVTec AD Bottle dataset.
 
-The custom evaluation achieved 100% image-level classification accuracy, while pixel-level evaluation showed strong AUROC but lower F1-scores, indicating that precise defect localization remains challenging.
+The model achieved 100% image-level classification accuracy on the selected test set. Pixel-level evaluation also showed strong anomaly localization performance, although precise defect boundaries remain challenging.
 
 ### Limitations
 
-- The experiments focus only on the Bottle category.
-- Model execution uses CPU hardware.
-- Defect boundary localization can be improved.
-- Performance on other product categories and real industrial environments has not been evaluated.
+- Only the Bottle category was evaluated.
+- Model execution was performed on CPU.
+- Defect localization can be improved.
+- Performance in other real industrial environments has not been tested.
 
 ### Future Improvements
 
 - Test additional MVTec AD categories.
 - Improve defect localization.
-- Select thresholds using a separate validation dataset.
+- Use a separate validation dataset for threshold selection.
 - Compare PatchCore with other anomaly detection methods.
 - Explore GPU acceleration.
 
