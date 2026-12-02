@@ -132,6 +132,11 @@ Mackery_1123741/
 ├── smoothing_analysis.py
 │
 ├── website_screenshots/
+│   ├── Image Inspection/
+│   ├── Inspection History/
+│   ├── Model Evaluation/
+│   ├── Overview/
+│   └── Training Data Experiment/
 │
 ├── good.png
 ├── contamination_1.png
@@ -139,21 +144,23 @@ Mackery_1123741/
 ├── broken_large_1.png
 │
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ### Main Files
 
-- `app.py` – Streamlit application for image inspection and visualization.
-- `train.py` – Configures and runs PatchCore using Anomalib.
-- `detailed_evaluation.py` – Evaluates image-level classification performance.
-- `evaluate_dataset.py` – Runs the Anomalib evaluation pipeline.
-- `inspect_dataset.py` – Checks dataset organization.
-- `training_size_experiment.py` – Compares different training dataset sizes.
-- `threshold_analysis.py` – Investigates anomaly threshold selection.
-- `compare_threshold_masks.py` – Compares predicted defect masks.
-- `smoothing_analysis.py` – Evaluates the effect of smoothing.
+| File | Description |
+|---|---|
+| `app.py` | Streamlit application for image inspection and visualization. |
+| `train.py` | Configures and runs PatchCore using Anomalib. |
+| `detailed_evaluation.py` | Evaluates image-level classification performance. |
+| `evaluate_dataset.py` | Runs the Anomalib evaluation pipeline. |
+| `inspect_dataset.py` | Checks dataset organization. |
+| `training_size_experiment.py` | Compares different training dataset sizes. |
+| `threshold_analysis.py` | Investigates anomaly threshold selection. |
+| `compare_threshold_masks.py` | Compares predicted defect masks. |
+| `smoothing_analysis.py` | Evaluates the effect of smoothing. |
 
 ---
 
@@ -165,14 +172,14 @@ Mackery_1123741/
 - CPU-compatible PyTorch
 - Dependencies listed in `requirements.txt`
 
-### 1. Clone the Repository
+### Step 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Mackeryyy/Mackery_1123741.git
 cd Mackery_1123741
 ```
 
-### 2. Create a Virtual Environment
+### Step 2. Create a Virtual Environment
 
 ```bash
 python -m venv anomaly_env
@@ -184,15 +191,15 @@ Activate it using Windows PowerShell:
 .\anomaly_env\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### Step 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Install a compatible CPU version of PyTorch if it is not installed automatically.
+Install a compatible CPU version of PyTorch if it is not installed automatically. Refer to the [official PyTorch installation guide](https://pytorch.org/get-started/locally/).
 
-### 4. Prepare the Dataset
+### Step 4. Prepare the Dataset
 
 Download MVTec AD and place the Bottle category in this structure:
 
@@ -205,7 +212,7 @@ datasets/
         └── ground_truth/
 ```
 
-### 5. Train the Model
+### Step 5. Train the Model
 
 ```bash
 python train.py
@@ -213,7 +220,7 @@ python train.py
 
 The trained model checkpoint and related outputs are saved in the `results/` directory.
 
-### 6. Run Evaluation
+### Step 6. Run Evaluation
 
 ```bash
 python detailed_evaluation.py
@@ -224,7 +231,7 @@ python smoothing_analysis.py
 
 Some application evaluation pages depend on the generated experiment outputs.
 
-### 7. Launch the Web Application
+### Step 7. Launch the Web Application
 
 ```bash
 python -m streamlit run app.py
@@ -232,7 +239,7 @@ python -m streamlit run app.py
 
 Open the application:
 
-**http://localhost:8501**
+[**http://localhost:8501**](http://localhost:8501)
 
 Press `Ctrl + C` in the terminal to stop the application.
 
@@ -240,66 +247,62 @@ Press `Ctrl + C` in the terminal to stop the application.
 
 ## 6. Experimental Results and Web Application
 
-The Streamlit application provides several functions for industrial bottle inspection.
+The Streamlit application provides an interactive interface for bottle inspection, anomaly visualization, inspection history, and model evaluation.
 
 ### 6.1 Image Inspection
 
 Users can upload multiple bottle images and view anomaly maps, heatmaps, predicted defect masks, and final detection results.
 
 <p align="center">
-  <img src="website_screenshots/image_inspection.png" width="90%" alt="Image inspection interface"/>
+  <img src="website_screenshots/Image%20Inspection/image_inspection.png" width="90%" alt="Image inspection interface"/>
 </p>
+
+### 6.2 Anomaly Detection Example
+
+The following example demonstrates how PatchCore identifies an abnormal bottle and highlights the suspected defect region.
 
 <p align="center">
-  <img src="website_screenshots/inspection_results.png" width="90%" alt="Inspection results"/>
+  <img src="website_screenshots/Image%20Inspection/test_3.png" width="90%" alt="Anomaly detection example"/>
 </p>
 
-### 6.2 Anomaly Detection Examples
+### 6.3 Inspection History
 
-The following examples show how the system identifies defective and normal bottles.
+The application records previous inspections and allows users to review inspection results.
 
 <p align="center">
-  <img src="website_screenshots/test_1.png" width="90%" alt="Defective bottle inspection example"/>
+  <img src="website_screenshots/Inspection%20History/inspection_history.png" width="90%" alt="Inspection history"/>
 </p>
 
-<p align="center">
-  <img src="website_screenshots/test_4.png" width="90%" alt="Normal bottle inspection example"/>
-</p>
-
-### 6.3 Inspection History and Dashboard
-
-The application records previous inspections and displays inspection statistics and recent activity.
-
-<p align="center">
-  <img src="website_screenshots/inspection_history.png" width="90%" alt="Inspection history"/>
-</p>
-
-<p align="center">
-  <img src="website_screenshots/production_overview.png" width="90%" alt="Production overview dashboard"/>
-</p>
-
-### 6.4 Model Evaluation
+### 6.4 Image-Level Evaluation
 
 The custom evaluation correctly classified all 83 test images.
 
 | Metric | Result |
 |---|---:|
-| Image Accuracy | 100% |
-| Image Precision | 100% |
-| Image Recall | 100% |
-| Image F1-Score | 100% |
+| Test Images | 83 |
+| Accuracy | 100% |
+| Precision | 100% |
+| Recall | 100% |
+| F1-Score | 100% |
+
+<p align="center">
+  <img src="website_screenshots/Model%20Evaluation/Confusion%20Matrix.png" width="75%" alt="Image-level confusion matrix"/>
+</p>
+
+### 6.5 Pixel-Level Evaluation
+
+Pixel-level evaluation measures how closely predicted defect regions match the ground-truth masks.
+
+| Metric | Result |
+|---|---:|
 | Pixel AUROC | 0.9855 |
 | Pixel F1-Score | 0.7259 |
 
 <p align="center">
-  <img src="website_screenshots/confusion_matrix.png" width="75%" alt="Confusion matrix"/>
+  <img src="website_screenshots/Model%20Evaluation/pixel_level_evaluation.png" width="90%" alt="Pixel-level evaluation results"/>
 </p>
 
-<p align="center">
-  <img src="website_screenshots/pixel_level_evaluation.png" width="90%" alt="Pixel-level evaluation"/>
-</p>
-
-### 6.5 Training Data Size Experiment
+### 6.6 Training Data Size Experiment
 
 Four independent models were evaluated using different amounts of normal training data.
 
@@ -310,13 +313,9 @@ Four independent models were evaluated using different amounts of normal trainin
 | 75% | 157 | 1.0000 | 0.985447 |
 | 100% | 209 | 1.0000 | 0.985450 |
 
-<p align="center">
-  <img src="website_screenshots/pixel_level_localization_performance.png" width="90%" alt="Pixel-level localization performance"/>
-</p>
-
 The results show similar performance across all four training sizes. The 50% experiment achieved a slightly higher pixel AUROC, but the difference was very small.
 
-*Note: These results are from the custom evaluation pipeline and should not be confused with the separate Anomalib evaluation metrics.*
+*Note: These are results from the custom evaluation pipeline. They should not be confused with the separate Anomalib evaluation metrics.*
 
 ---
 
@@ -324,7 +323,7 @@ The results show similar performance across all four training sizes. The 50% exp
 
 This project demonstrates how PatchCore can be used for industrial visual anomaly detection on the MVTec AD Bottle dataset.
 
-The model achieved 100% image-level classification accuracy on the selected test set. Pixel-level evaluation also showed strong anomaly localization performance, although precise defect boundaries remain challenging.
+The custom evaluation achieved 100% image-level classification accuracy on the 83 test images. Pixel-level evaluation achieved a pixel AUROC of 0.9855 and a pixel F1-score of 0.7259.
 
 ### Limitations
 
@@ -348,7 +347,7 @@ The model achieved 100% image-level classification accuracy on the selected test
 ### References
 
 1. Roth, K. et al. (2022). *Towards Total Recall in Industrial Anomaly Detection*. CVPR. [Research Paper](https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html)
-2. Bergmann, P. et al. (2019). *MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*. CVPR. [Research Paper](https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html)
+2. Bergmann, P. et al. (2019). *MVTec AD – A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*. CVPR. [Research Paper](https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html)
 3. [Anomalib GitHub Repository](https://github.com/open-edge-platform/anomalib)
 4. [Streamlit Documentation](https://docs.streamlit.io/)
 
@@ -360,4 +359,4 @@ The student reviewed the implementation, conducted the experiments, and verified
 
 ### Usage and Copyright
 
-This project was developed for academic purposes. PatchCore, Anomalib, and MVTec AD are acknowledged as the work and resources of their respective authors and providers. Please refer to their original publications, repositories, and dataset terms for licensing and usage conditions.
+This project was developed for academic purposes. PatchCore, Anomalib, and MVTec AD are acknowledged as the work and resources of their respective authors and providers. Please refer to their original publications, repositories, licenses, and dataset terms for usage conditions.
